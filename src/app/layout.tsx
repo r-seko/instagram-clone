@@ -10,23 +10,18 @@ export const metadata: Metadata = {
   description: "Built with Next.js 15",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja">
       <body className={inter.className}>
         <div className="flex">
-          {/* 左側に固定のサイドバー */}
           <Sidebar />
-          
-          {/* 右側のメインコンテンツエリア
-            ml-64 (margin-left: 16rem) を指定することで、
-            固定配置されているサイドバーと重ならないようにします。
+          {/* 余白の調整：
+            - モバイル: 余白なし (pb-16でボトムバーの分だけ下に隙間を作る)
+            - md(中画面): 左に 20 (w-20分)
+            - lg(大画面): 左に 64 (w-64分)
           */}
-          <main className="ml-64 flex-1 min-h-screen">
+          <main className="flex-1 min-h-screen bg-white pb-16 md:pb-0 md:ml-20 lg:ml-64">
             {children}
           </main>
         </div>
