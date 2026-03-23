@@ -2,15 +2,7 @@
 
 import { useState } from "react";
 import { Search as SearchIcon } from "lucide-react";
-
-// ダミーのユーザーデータ
-const ALL_USERS = [
-    { id: 1, username: "alex_coder", name: "Alex", image: "https://picsum.photos/seed/1/200" },
-    { id: 2, username: "beatrice_design", name: "Beatrice", image: "https://picsum.photos/seed/2/200" },
-    { id: 3, username: "casper_js", name: "Casper", image: "https://picsum.photos/seed/3/200" },
-    { id: 4, username: "daisy_flower", name: "Daisy", image: "https://picsum.photos/seed/4/200" },
-    { id: 5, username: "ethan_dev", name: "Ethan", image: "https://picsum.photos/seed/5/200" },
-];
+import { ALL_USERS } from "@/lib/dummy-data"
 
 export default function SearchPage() {
     const [query, setQuery] = useState("");
@@ -43,7 +35,7 @@ export default function SearchPage() {
             <div className="space-y-4">
                 {filteredUsers.length > 0 ? (
                     filteredUsers.map((user) => (
-                        <div key={user.id} className="flex items-center gap-3 hover:bg-gray-50 p-2 rounded-lg cursor-pointer transition">
+                        <div key={user.username} className="flex items-center gap-3 hover:bg-gray-50 p-2 rounded-lg cursor-pointer transition">
                             <div className="w-12 h-12 rounded-full bg-gray-200 overflow-hidden">
                                 <img src={user.image} alt={user.username} className="w-full h-full object-cover" />
                             </div>

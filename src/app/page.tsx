@@ -1,25 +1,6 @@
 import { Post } from "@/components/layout/post";
 import { Suggestions } from "@/components/layout/suggestions";
-
-// 将来的にはここがデータベースからのデータになります
-const DUMMY_POSTS = [
-  {
-    id: 1,
-    username: "gemini_traveler",
-    userImage: "https://picsum.photos/seed/user1/200",
-    postImage: "https://picsum.photos/seed/post1/600",
-    likes: 1234,
-    caption: "最高の景色！ #travel #sunset",
-  },
-  {
-    id: 2,
-    username: "nextjs_master",
-    userImage: "https://picsum.photos/seed/user2/200",
-    postImage: "https://picsum.photos/seed/post2/600",
-    likes: 850,
-    caption: "Coding all night... 💻",
-  },
-];
+import { DUMMY_POSTS } from "@/lib/dummy-data";
 
 export default function Home() {
   return (

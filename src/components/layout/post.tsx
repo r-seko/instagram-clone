@@ -2,8 +2,10 @@
 
 import { useState } from "react"; // 状態を管理するフック
 import { Heart, MessageCircle, Send, Bookmark, MoreHorizontal } from "lucide-react";
+import Link from "next/link";
 
 interface PostProps {
+  id: string;
   username: string;
   userImage: string;
   postImage: string;
@@ -11,7 +13,7 @@ interface PostProps {
   caption: string;
 }
 
-export const Post = ({ username, userImage, postImage, likes, caption }: PostProps) => {
+export const Post = ({ id, username, userImage, postImage, likes, caption }: PostProps) => {
   // 「いいね！」の状態を管理する（初期値は false）
   const [isLiked, setIsLiked] = useState(false);
   // 「いいね数」を管理する
@@ -41,9 +43,11 @@ export const Post = ({ username, userImage, postImage, likes, caption }: PostPro
       </div>
 
       {/* 投稿画像（ダブルクリックでいいね！もできます） */}
-      <div className="aspect-square bg-gray-100 overflow-hidden select-none" onDoubleClick={handleLike}>
-        <img src={postImage} alt="post" className="w-full h-full object-cover" />
-      </div>
+      <Link href={`/p/${id}`}> { }
+        <div className="aspect-square bg-gray-100 overflow-hidden select-none" onDoubleClick={handleLike}>
+          <img src={postImage} alt="post" className="w-full h-full object-cover" />
+        </div>
+      </Link>
 
       {/* アクションボタン */}
       <div className="p-3">
@@ -51,9 +55,9 @@ export const Post = ({ username, userImage, postImage, likes, caption }: PostPro
           <div className="flex items-center gap-4">
             {/* isLikedの状態によって色とアイコンを変える */}
             <button onClick={handleLike} className="transition-transform active:scale-125">
-              <Heart 
-                size={24} 
-                className={isLiked ? "fill-red-500 text-red-500" : "hover:text-gray-500"} 
+              <Heart
+                size={24}
+                className={isLiked ? "fill-red-500 text-red-500" : "hover:text-gray-500"}
               />
             </button>
             <MessageCircle size={24} className="hover:text-gray-500 cursor-pointer" />
